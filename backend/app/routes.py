@@ -1,10 +1,23 @@
 from fastapi import APIRouter, Depends, HTTPException, WebSocket
-from fastapi.security import OAuth2PasswordRequestForm
+from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 from . import database, schemas, crud, auth
-from .websocket import ConnectionManager
 from .odds_engine import manager, start_background_task
 
 router = APIRouter(prefix="/api")
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/token")
+
+
+async def get_current_user(token: str = Depends(oauth2_scheme)):
+    payload = auth.decode_token(token)
+    if not payload or "sub" not in payload:
+        raise HTTPException(status_code=401, detail="Invalid authentication credentials")
+    email = payload["sub"]
+    db = database.get_session()
+    user = await crud.get_user_by_email(db, email)
+    if not user:
+        raise HTTPException(status_code=401, detail="User not found")
+    return user
 
 
 @router.get('/health')
@@ -42,6 +55,11 @@ async def odds_ws(websocket: WebSocket):
             await websocket.receive_text()
     except Exception:
         manager.disconnect(websocket)
+
+
+@router.get('/me')
+async def read_me(current_user=Depends(get_current_user)):
+    return {"email": current_user.email, "full_name": current_user.full_name, "balance": current_user.balance}
 
 
 # Start background odds simulation when the module is imported by the running app

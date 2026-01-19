@@ -6,3 +6,7 @@ alembic
 python-dotenv
 passlib[bcrypt]
 python-jose[cryptography]
+pytest
+pytest-asyncio
+httpx
+anyio

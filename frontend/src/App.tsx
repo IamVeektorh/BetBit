@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react'
+import Login from './Login'
 
 type OddsUpdate = {
   type: string
@@ -27,6 +28,7 @@ export default function App() {
   return (
     <div style={{padding:20}}>
       <h1>BetBit — Sportsbook (Live Odds)</h1>
+      <Login />
       <p>Live odds stream (simulated):</p>
       <ul>
         {updates.map((u, i) => (

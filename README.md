@@ -78,7 +78,7 @@ CI Badge
 
 Replace `<OWNER>` and `<REPO>` with your GitHub owner and repo name if you want the badge to show status:
 
-[![CI](https://github.com/<OWNER>/<REPO>/actions/workflows/ci.yml/badge.svg)](https://github.com/<OWNER>/<REPO>/actions/workflows/ci.yml)
+[![CI](https://github.com/IamVeektorh/BetBit/actions/workflows/ci.yml/badge.svg)](https://github.com/IamVeektorh/BetBit/actions/workflows/ci.yml)
 
 Branch protection (recommended)
 

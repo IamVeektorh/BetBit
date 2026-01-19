@@ -73,3 +73,17 @@ Next steps you may want:
 - Add frontend login UI and protected routes
 
 See `backend` and `frontend` folders for implementation details.
+
+CI Badge
+
+Replace `<OWNER>` and `<REPO>` with your GitHub owner and repo name if you want the badge to show status:
+
+[![CI](https://github.com/<OWNER>/<REPO>/actions/workflows/ci.yml/badge.svg)](https://github.com/<OWNER>/<REPO>/actions/workflows/ci.yml)
+
+Branch protection (recommended)
+
+1. Open your repository on GitHub.
+2. Go to Settings → Branches → Add rule.
+3. Enter `main` (or your default branch) as the branch name pattern.
+4. Enable `Require status checks to pass before merging` and select the CI checks from this workflow (e.g., `backend-tests`, `frontend-build`).
+5. Optionally enable `Require pull request reviews before merging` and `Include administrators`.
